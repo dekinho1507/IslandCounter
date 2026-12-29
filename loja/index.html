@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loja de roupa — encomendas no Discord</title>
+<meta name="claude:search" content="Loja online de roupa com encomendas por ticket no Discord. Mostra preços de peças e kits FAC, soma a encomenda e copia o texto para colar no ticket. Visual de etiquetas de preço.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><nav aria-label="Menu"><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Início</a><a href="#s-pecas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 3-7 3-8 0z"/></svg>Peças</a><a href="#s-kits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Kit FAC</a><a href="#s-enc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg>Encomenda</a><a href="#s-pag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Pagamento</a></nav>
+<header id="inicio"><h1>Veste a tua fac</h1>
+<p>Roupa avulsa e kits completos. Escolhe, copia a encomenda e cola-a no ticket.</p>
+<a class="btn" href="https://discord.gg/qyG42nYSaW" target="_blank" rel="noopener">Abrir ticket no Discord</a></header>
+<main>
+<h2 id="s-pecas">Peças</h2><div id="pecas"></div>
+<h2 id="s-kits">Kit FAC</h2><p>Só t-shirts, masculinas e femininas, com o mesmo modelo para todas. Pagamento por MB WAY ou Revolut.</p><div id="kits"></div>
+<h2 id="s-enc">A tua encomenda</h2>
+<p><label for="nome">O teu nome de utilizador no Discord</label><input class="campo" id="nome" maxlength="40"></p>
+<p><label for="did">ID do Discord (opcional)</label><input class="campo" id="did" inputmode="numeric" maxlength="20">
+<small>Coloca aqui o teu ID para encontrarmos melhor o teu contacto.</small></p>
+<details><summary><small>Como encontro o meu ID? Clica aqui</small></summary><small>No Discord, abre as Definições, vai a Avançado e ativa o Modo de programador. Depois toca no teu perfil e escolhe “Copiar ID do utilizador”.</small></details>
+<p><label for="notas">Tamanhos, modelo e outros detalhes</label><textarea class="campo" id="notas" maxlength="500"></textarea></p>
+<div class="total" id="total" aria-live="polite"></div>
+<textarea id="txt" readonly aria-label="Texto da encomenda"></textarea>
+<button class="btn" id="copy">Finalizar encomenda</button>
+<dialog id="caixa" aria-labelledby="num"><h2 id="num"></h2><p>Cola isto no teu ticket:</p><textarea id="resumo" readonly aria-label="Resumo da encomenda"></textarea>
+<button type="button" class="btn" id="copiar">Copiar</button> <a class="btn" href="https://discord.gg/qyG42nYSaW" target="_blank" rel="noopener">Abrir ticket</a> <button type="button" class="btn" id="fechar">Fechar</button> <p id="aviso" role="status"></p></dialog>
+<div id="conf" hidden role="alert"><p>Já fizeste um pedido nas últimas 24 horas. Queres submeter outro?</p><button type="button" class="btn" id="sim">Sim, submeter</button> <button type="button" class="btn" id="nao">Não</button></div> <span id="ok" role="status"></span>
+<h2 id="s-pag">Pagamento</h2>
+<p>MB WAY e Revolut. Para Twint, PayPal ou transferência, confirma no ticket.</p>
+<p>Alguns artigos não têm preço fixo: pede orçamento no ticket.</p>
+</main>
+<script src="script.js"></script></body></html>

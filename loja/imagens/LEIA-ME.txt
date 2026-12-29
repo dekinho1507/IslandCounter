@@ -1,0 +1,5 @@
+Põe aqui as fotos com estes nomes:
+blusa.jpg
+casaco.jpg
+calcas.jpg
+acessorios.jpg
